@@ -1,4 +1,4 @@
-"""ipywidgets renderers for Free Campus Python quizzes."""
+"""ipywidgets renderers for FreeCampus Python quizzes."""
 
 from __future__ import annotations
 

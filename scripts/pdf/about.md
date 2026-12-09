@@ -1,6 +1,6 @@
 # About this edition
 
-This is the complete Python Foundations course from Free Campus: one connected
+This is the complete Python Foundations course from FreeCampus: one connected
 sequence of 4 milestones, 16 units, 97 lessons, 16 unit challenges, and 4
 milestone challenges. It starts with no programming experience and continues
 through practical Python projects, testing, packaging, command-line
@@ -26,6 +26,6 @@ progress. The study record at the end is for your own notes and is not a grade,
 verified completion record, or certificate. The final project and certificate
 are planned, not included as available credentials.
 
-Free Campus makes rigorous learning materials open to everyone. You can study at
+FreeCampus makes rigorous learning materials open to everyone. You can study at
 your own pace, share the course, and contribute corrections. The complete BSD
 3-Clause license and source link appear at the end of the book.

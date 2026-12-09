@@ -1,4 +1,4 @@
-# Free Campus Python Journey
+# FreeCampus Python Journey
 
 A beginner-first portfolio of connected Python courses for learners ranging from
 zero programming experience to advanced, scientific, and machine-learning work.
@@ -101,7 +101,7 @@ makim docs.preview
 ### Course structure check
 
 CI runs the
-[Free Campus Course Structure Check](https://github.com/freecampus/freecampus-course-check)
+[FreeCampus Course Structure Check](https://github.com/freecampus/freecampus-course-check)
 on every pull request and push to `main`. The independent `Course structure` job
 checks the repository's `docs/` sources with release `0.2.0`, pinned to its full
 commit SHA. It reports file-specific errors, suggested fixes, and links to

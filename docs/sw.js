@@ -19,13 +19,13 @@ self.addEventListener("fetch", (event) => {
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Offline · Free Campus Python</title>
+<title>Offline · FreeCampus Python</title>
 <style>
   :root { color-scheme: light dark; font: 1.125rem/1.5 system-ui, sans-serif; }
   main { max-width: 32rem; margin: 12vh auto; padding: 1rem; }
 </style>
 <main>
-  <p>Free Campus Python</p>
+  <p>FreeCampus Python</p>
   <h1>You’re offline</h1>
   <p>Reconnect to the internet to open this page.</p>
   <a href="">Try again</a>

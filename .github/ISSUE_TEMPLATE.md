@@ -1,4 +1,4 @@
-- Free Campus Python version or commit:
+- FreeCampus Python version or commit:
 - Python version:
 - Operating system:
 - Tool used: <!-- Colab, VS Code, Jupyter, terminal, docs site, other -->

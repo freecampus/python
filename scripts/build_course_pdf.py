@@ -816,8 +816,8 @@ class Book(BaseDocTemplate):
             rightMargin=MARGIN,
             topMargin=55,
             bottomMargin=52,
-            title="Python Foundations - Free Campus",
-            author="Free Campus",
+            title="Python Foundations - FreeCampus",
+            author="FreeCampus",
             **kwargs,
         )
         self.running_title = "Python Foundations"
@@ -882,7 +882,7 @@ class Book(BaseDocTemplate):
         renderPDF.draw(drawing, canvas, MARGIN, HEIGHT - 54)
         canvas.setFillColor(INK)
         canvas.setFont("BookBold", 16)
-        canvas.drawString(MARGIN + 130, HEIGHT - 88, "Free Campus")
+        canvas.drawString(MARGIN + 130, HEIGHT - 88, "FreeCampus")
         canvas.setFont("Book", 10)
         canvas.setFillColor(MUTED)
         canvas.drawString(MARGIN, HEIGHT - 190, "THE COMPLETE STUDY BOOK")
@@ -924,7 +924,7 @@ class Book(BaseDocTemplate):
         canvas.drawString(MARGIN, HEIGHT - 30, title)
         canvas.setStrokeColor(BORDER)
         canvas.line(MARGIN, HEIGHT - 39, WIDTH - MARGIN, HEIGHT - 39)
-        canvas.drawString(MARGIN, 28, "FREE CAMPUS  /  PYTHON FOUNDATIONS")
+        canvas.drawString(MARGIN, 28, "FreeCampus  /  PYTHON FOUNDATIONS")
         canvas.drawRightString(WIDTH - MARGIN, 28, str(doc.page))
         canvas.restoreState()
 
