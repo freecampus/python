@@ -197,7 +197,7 @@ def qmd_to_notebook(source: Path, source_root: Path = SOURCE_ROOT) -> dict[str, 
     rel_source = source.relative_to(source_root).as_posix()
     intro = (
         f"# {parsed.title}\n\n"
-        "This notebook was generated from the FreeCampus Python lesson source. "
+        "This notebook was generated from the Free Campus Python lesson source. "
         "Run cells from top to bottom, write predictions before execution, and "
         "change one thing at a time.\n\n"
         f"Source lesson: `{rel_source}`"

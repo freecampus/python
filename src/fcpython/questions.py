@@ -1,4 +1,4 @@
-"""Reusable quiz question models for FreeCampus Python lessons."""
+"""Reusable quiz question models for Free Campus Python lessons."""
 
 from __future__ import annotations
 

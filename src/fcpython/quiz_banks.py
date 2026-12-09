@@ -1,4 +1,4 @@
-"""Question banks used by FreeCampus Python lessons and notebooks."""
+"""Question banks used by Free Campus Python lessons and notebooks."""
 
 from __future__ import annotations
 

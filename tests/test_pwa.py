@@ -1,4 +1,12 @@
+import json
 import subprocess
+from pathlib import Path
+
+
+def test_installed_app_uses_the_full_brand_on_the_home_screen() -> None:
+    manifest = json.loads(Path("docs/manifest.webmanifest").read_text())
+    assert manifest["name"] == "Free Campus Python Journey"
+    assert manifest["short_name"] == "Free Campus Python"
 
 
 def test_install_link_waits_for_a_click_and_survives_dismissal() -> None:

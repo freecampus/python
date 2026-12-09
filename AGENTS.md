@@ -4,7 +4,7 @@ Guidance for AI agents and maintainers working in this repository.
 
 ## Repository purpose
 
-FreeCampus Python is a beginner-first journey of connected Python courses for
+Free Campus Python is a beginner-first journey of connected Python courses for
 learners ranging from zero programming experience to advanced, scientific, and
 machine-learning work. The public product is a Quarto website. A small Python
 package supports reusable quiz models and notebook widgets.
@@ -583,7 +583,7 @@ finishes and reports the output site.
 
 - `.github/workflows/ci.yml` runs lint, tests, package build, and docs build on
   pull requests and pushes to `main`.
-- Its independent `Course structure` job runs FreeCampus Course Structure Check
+- Its independent `Course structure` job runs Free Campus Course Structure Check
   `0.2.0` against `docs/`, pinned to the release commit. It fails on structural
   errors; the published teaching sources follow the journey/milestone schema.
 - `.github/workflows/docs.yml` renders `docs/_site` and publishes it to

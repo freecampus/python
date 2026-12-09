@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Validate FreeCampus course structure
+      - name: Validate Free Campus course structure
         uses: freecampus/freecampus-course-check@4f239ff15fc8f933dce20d68a394205b8bdb1dac # 0.2.0
         with:
           content-dir: docs
