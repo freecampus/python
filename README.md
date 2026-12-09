@@ -1,4 +1,4 @@
-# FreeCampus Python
+# FreeCampus Python Journey
 
 A beginner-first portfolio of connected Python courses for learners ranging from
 zero programming experience to advanced, scientific, and machine-learning work.
