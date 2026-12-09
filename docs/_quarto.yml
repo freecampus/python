@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - manifest.webmanifest
+    - sw.js
+    - assets/python-*.png
 website:
   title: FreeCampus Python
   description: A Python learning journey from first programs to practical software, scientific computing, and data analysis.
@@ -408,6 +412,8 @@ format:
       - components/editorial.css
     template-partials:
       - _partials/title-block.html
+    include-in-header:
+      - _includes/pwa-head.html
     include-after-body:
       - _includes/course-ui.html
     toc: true
