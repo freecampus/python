@@ -41,9 +41,10 @@ already understand its complete behavior.
 
 ## 1. Take apart one line of Python
 
-Consider:
+Run these two lines, then focus on the second line.
 
 ```python
+session_count = 4
 total_minutes = session_count * 25
 ```
 
@@ -96,9 +97,10 @@ flowchart LR
 
 ### Label a line yourself
 
-Copy this line and write each token in a table:
+Copy the second line and write each token in a table.
 
 ```python
+completed_tasks = 2
 is_ready = completed_tasks >= 3
 ```
 
@@ -116,7 +118,7 @@ combine into the single comparison operator `>=`.
 An **identifier** is the grammatical form Python uses for names. These are valid
 identifiers:
 
-```python
+```text
 course
 course_name
 session2
@@ -388,8 +390,16 @@ number:
 print("Hello")
 ```
 
-In a notebook, restart the runtime after accidentally shadowing a built-in. In a
-file, rename the variable and run the file again.
+If you ran the assignment above, run this cell before continuing. `del` removes
+the name you created so Python can find its built-in `print` again. If you
+skipped the assignment or restarted Python, skip this cell too.
+
+```python
+del print
+print("Ready")
+```
+
+In a file, rename the variable and run the file again.
 
 Compare the categories:
 
@@ -634,14 +644,16 @@ and matching closing delimiter.
 
 ## 8. Whitespace can separate tokens or create blocks
 
-These lines mean the same thing:
+Compare the last two lines. They do the same calculation.
 
 ```python
+price = 12
+quantity = 3
 total=price*quantity
 total = price * quantity
 ```
 
-The second follows normal style and is easier to scan.
+The final line follows normal style and is easier to scan.
 
 Sometimes a space is necessary:
 
@@ -776,7 +788,14 @@ print(max)
 ```
 
 The code is valid and displays `90`, but future calls to `max(...)` fail in this
-runtime. Prefer:
+runtime. If you ran that example, run `del max` in the next cell to restore
+the built-in before moving on.
+
+```python
+del max
+```
+
+Choose a more specific name:
 
 ```python
 maximum_score = 90

@@ -763,3 +763,52 @@ def test_mermaid_blocks_are_rendered_not_echoed_as_code() -> None:
                 missing_options.append(str(path))
 
     assert missing_options == []
+
+
+def test_notebook_preserves_python_inside_lists_and_nested_markdown() -> None:
+    body = """1. Run the example.
+
+   ```python
+   if True:
+       print("hello")
+   ```
+
+````markdown
+```python
+print("documentation only")
+```
+````
+
+<!-- fcpython-intentional-invalid-python -->
+
+```python
+print("repair me"
+```
+
+```{=html}
+<div data-fc-challenge-action>Record challenge complete</div>
+```
+"""
+    cells = notebook_builder.split_qmd_cells(body)
+    assert ["".join(c["source"]) for c in cells if c["cell_type"] == "code"] == [
+        'if True:\n    print("hello")',
+        'print("repair me"',
+    ]
+    assert 'print("documentation only")' in "".join(cells[2]["source"])
+    assert "data-fc-challenge-action" not in str(cells)
+
+
+def test_generated_notebooks_have_unique_cell_ids_and_plain_python() -> None:
+    for page in notebook_builder.public_qmd_files():
+        notebook = notebook_builder.qmd_to_notebook(page)
+        cells = notebook["cells"]
+        assert len({cell["id"] for cell in cells}) == len(cells), page
+        assert notebook["metadata"]["kernelspec"]["name"] == "python3"
+        for cell in cells:
+            source = "".join(cell["source"])
+            assert "python-runner.js" not in source
+            assert "fcpython-ojs-quiz-config" not in source
+            if cell["cell_type"] == "code":
+                assert not source.startswith("#|")
+                assert cell["outputs"] == []
+                assert cell["execution_count"] is None

@@ -473,7 +473,9 @@ will eventually become false.
 
 ### Common issue: update outside the loop
 
-Broken code:
+Predict what happens before running this example. It loops forever. Use
+**Stop** on the lesson page to restart Python or interrupt the cell in your
+notebook. You can also trace the first two steps on paper.
 
 ```python
 countdown = 3
@@ -485,8 +487,7 @@ countdown = countdown - 1
 ```
 
 The update is outside the loop, so `countdown` stays `3` forever while the loop
-is running. In Colab, stop the cell if it keeps printing. Then move the update
-line into the loop body.
+is running. Move the update line into the loop body.
 
 Fixed code:
 

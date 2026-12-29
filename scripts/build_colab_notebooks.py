@@ -144,6 +144,8 @@ def split_qmd_cells(markdown: str) -> list[dict[str, Any]]:
     cells: list[dict[str, Any]] = []
     markdown_buffer: list[str] = []
     fence_info: str | None = None
+    delimiter = ""
+    indent = ""
     fence_buffer: list[str] = []
 
     def flush_markdown() -> None:
@@ -161,8 +163,8 @@ def split_qmd_cells(markdown: str) -> list[dict[str, Any]]:
             code = clean_code(text)
             if code:
                 cells.append(code_cell(code))
-        else:
-            fenced = f"```{info}\n{text}\n```".strip()
+        elif info != "{=html}" or "data-fc-challenge-action" not in text:
+            fenced = f"{delimiter}{info}\n{text}\n{delimiter}"
             markdown = clean_markdown(fenced)
             if markdown:
                 cells.append(markdown_cell(markdown))
@@ -170,21 +172,26 @@ def split_qmd_cells(markdown: str) -> list[dict[str, Any]]:
 
     for line in markdown.splitlines():
         if fence_info is None:
-            if line.startswith("```"):
+            opening = re.fullmatch(r"( {0,3})(`{3,})([^`]*)", line)
+            if opening:
                 flush_markdown()
-                fence_info = line[3:].strip()
+                indent, delimiter, info = opening.groups()
+                fence_info = info.strip()
                 fence_buffer = []
             else:
                 markdown_buffer.append(line)
         else:
-            if line.startswith("```"):
+            # List items indent both the fence and its contents.
+            line = line.removeprefix(indent)
+            # A Markdown example can contain shorter fences showing Python.
+            if line.startswith(delimiter) and not line.rstrip().strip("`"):
                 flush_fence()
             else:
                 fence_buffer.append(line)
 
     if fence_info is not None:
         # Preserve an unterminated fence as markdown rather than dropping content.
-        markdown_buffer.append(f"```{fence_info}")
+        markdown_buffer.append(f"{delimiter}{fence_info}")
         markdown_buffer.extend(fence_buffer)
     flush_markdown()
     return cells
@@ -198,11 +205,15 @@ def qmd_to_notebook(source: Path, source_root: Path = SOURCE_ROOT) -> dict[str, 
     intro = (
         f"# {parsed.title}\n\n"
         "This notebook was generated from the FreeCampus Python lesson source. "
-        "Run cells from top to bottom, write predictions before execution, and "
-        "change one thing at a time.\n\n"
+        "Run one cell at a time in order. Some examples deliberately raise errors "
+        "for you to diagnose. Read the instructions before running the next cell. "
+        "Restart the kernel to clear earlier values.\n\n"
         f"Source lesson: `{rel_source}`"
     )
     cells = [markdown_cell(intro), *split_qmd_cells(parsed.body)]
+    # nbformat 4.5 requires an ID unique within the notebook.
+    for index, cell in enumerate(cells):
+        cell["id"] = f"cell-{index}"
     return {
         "cells": cells,
         "metadata": {

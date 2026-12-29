@@ -597,9 +597,14 @@ But the name `print` now refers to `45` in the current notebook state. A later
 call such as `print("hello")` fails because Python finds the number instead of
 the built-in display tool.
 
-If you do this accidentally in a notebook, restart the runtime or remove the
-binding before continuing. The safest habit is not to reuse familiar built-in
-names.
+If you ran the assignment above, run this cell before continuing. `del` removes
+the name you created so Python can find its built-in `print` again. If you
+skipped the assignment or restarted Python, skip this cell too.
+
+```python
+del print
+print("Ready")
+```
 
 ### Rename without changing behavior
 

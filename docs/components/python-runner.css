@@ -1,0 +1,63 @@
+.fc-python,
+.fc-python-help {
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+.fc-python-help summary {
+  color: var(--fc-brand-strong);
+  font-weight: 650;
+}
+.fc-python-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.fc-python .btn,
+.fc-title-actions a[download] {
+  border-radius: 0.75rem;
+}
+.fc-python .btn {
+  font-size: 0.88rem;
+  min-height: 44px;
+}
+.fc-python label {
+  width: 100%;
+}
+.fc-python textarea,
+.fc-python pre:not(:empty) {
+  background: var(--fc-surface);
+  border: 1px solid var(--fc-border-strong);
+  border-radius: 0.75rem;
+  color: var(--fc-text);
+  display: block;
+  font: 1rem/1.5 var(--bs-font-monospace, monospace);
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  width: 100%;
+}
+.fc-python textarea {
+  resize: vertical;
+}
+.fc-python [role="status"] {
+  overflow-wrap: anywhere;
+}
+.fc-python span:not(:empty) {
+  display: block;
+  margin-top: 0.65rem;
+  font-weight: 650;
+}
+.fc-python pre:not(:empty) {
+  background: var(--fc-surface-soft);
+  max-height: 24rem;
+  white-space: pre-wrap;
+}
+.fc-python pre:empty,
+.fc-python [hidden] {
+  display: none;
+}
+@media print {
+  .fc-python,
+  .fc-python-help {
+    display: none;
+  }
+}

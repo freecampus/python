@@ -120,6 +120,7 @@ Python may underline `course_name` because adjacent tokens no longer fit a valid
 argument list. The missing character belongs **before** the highlighted name:
 
 ```python
+course_name = "Python Foundations"
 print("Course:", course_name)
 ```
 
@@ -131,6 +132,8 @@ later line where the unfinished structure becomes impossible.
 <!-- fcpython-intentional-invalid-python -->
 
 ```python
+room_cost = 120
+materials_cost = 80
 event_total = (
     room_cost
     + materials_cost
@@ -144,6 +147,8 @@ The root cause is the missing `)` above it.
 Repair:
 
 ```python
+room_cost = 120
+materials_cost = 80
 event_total = (
     room_cost
     + materials_cost
@@ -367,6 +372,7 @@ focused_minutes = session_minutes - break_minutes)
 Repair by removing the unmatched `)`:
 
 ```python
+session_minutes = 45
 focused_minutes = session_minutes - break_minutes
 ```
 
@@ -437,6 +443,7 @@ print("Course:" course_name)
 Repair:
 
 ```python
+course_name = "Python Foundations"
 print("Course:", course_name)
 ```
 
@@ -678,6 +685,15 @@ print = "Foundations"
 This is syntactically valid because `print` is a built-in, not a keyword. It is
 still a bad choice because it replaces access to the normal function in the
 current runtime.
+
+If you ran the assignment above, run this cell before continuing. `del` removes
+the name you created so Python can find its built-in `print` again. If you
+skipped the assignment or restarted Python, skip this cell too.
+
+```python
+del print
+print("Ready")
+```
 
 Syntax repair asks “Can Python read it?” Code review also asks “Will people and
 later operations understand it safely?”

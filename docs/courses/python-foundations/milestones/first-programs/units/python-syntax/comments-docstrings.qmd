@@ -589,6 +589,7 @@ docstring must match actual behavior.
 ### Example A
 
 ```python
+duration_minutes = 5
 # Multiply by 60.
 duration_seconds = duration_minutes * 60
 ```
@@ -596,6 +597,7 @@ duration_seconds = duration_minutes * 60
 The comment repeats the operator but not the reason. Improve it:
 
 ```python
+duration_minutes = 5
 # The device API accepts seconds, while the form collects minutes.
 duration_seconds = duration_minutes * 60
 ```
@@ -637,6 +639,8 @@ print(room_cost + materials_cost)
 ### Example D
 
 ```python
+price = 12
+quantity = 3
 # Total is price times quantity.
 total = price * quantity
 ```

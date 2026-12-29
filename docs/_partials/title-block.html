@@ -36,6 +36,7 @@
     </div>
 
     $if(colab_notebook)$
+    <script defer src="/assets/python-runner.js"></script>
     <div class="fc-title-actions">
       <a
         class="btn btn-primary fc-title-colab"
@@ -45,6 +46,14 @@
       >
         <span aria-hidden="true">↗</span>
         Open in Colab
+      </a>
+      <a
+        class="btn btn-outline-primary"
+        href="/$colab_notebook$"
+        data-noresolveinput
+        download
+      >
+        Download .ipynb
       </a>
       <button
         class="fc-complete-button"
