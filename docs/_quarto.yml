@@ -5,6 +5,7 @@ project:
     - manifest.webmanifest
     - sw.js
     - assets/python-*.png
+    - assets/python-worker.js
 website:
   title: FreeCampus Python
   description: A Python learning journey from first programs to practical software, scientific computing, and data analysis.
@@ -410,6 +411,7 @@ format:
       - components/course-portfolio.css
       - components/responsive.css
       - components/editorial.css
+      - components/python-runner.css
     template-partials:
       - _partials/title-block.html
     include-in-header:
@@ -423,6 +425,7 @@ format:
     code-copy: true
     code-overflow: wrap
     code-line-numbers: true
+    preserve-tabs: true
     link-external-newwindow: true
 execute:
   freeze: auto

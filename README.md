@@ -3,10 +3,9 @@
 A beginner-first portfolio of connected Python courses for learners ranging from
 zero programming experience to advanced, scientific, and machine-learning work.
 
-The portfolio starts with no-install practice in Google Colab, then branches
-into software-development, scientific-computing, and statistics pathways.
-Lessons remain cohesive, hands-on labs with quizzes, debugging practice, and
-generated Colab notebooks.
+Try Python directly on a lesson page, open the lesson in Google Colab, or
+download its notebook for JupyterLab. Each version uses the same Python
+examples.
 
 ## Start learning
 
@@ -30,6 +29,36 @@ generated Colab notebooks.
 - Practice immediately in Colab: <https://colab.new>
 - Quiz notebook example:
   [`notebooks/03_values_variables_types_quiz.ipynb`](notebooks/03_values_variables_types_quiz.ipynb)
+
+## Run an example
+
+Choose **Run Python** below a code block. The first run downloads
+[Pyodide](https://pyodide.org/) from jsDelivr. Reading the page uses no Python
+runtime. Imported packages may require additional downloads. Enter answers for
+`input()` one per line before running.
+
+Choose **Edit** to try a change. Examples on a page share variables and
+temporary files. **Stop** or **Restart Python** clears that session and keeps
+your edits. Copy your work before navigating away. **Open in Colab** and
+**Download .ipynb** start with the original lesson. Run one cell at a time. Some
+examples contain deliberate errors and some checks need your solution first.
+
+Use a notebook or local environment for plots, system commands, multi-file
+projects and packages unavailable in Pyodide. Follow the lesson's setup steps.
+
+### Authoring and checking examples
+
+Write ordinary `python` fences in QMD. Quarto supplies the highlighted source.
+`docs/assets/python-runner.js` adds controls to lesson pages and starts
+`docs/assets/python-worker.js` only when requested. Keep browser setup out of
+the Python examples. The notebook builder emits regular Python 3 cells,
+including intentional errors, and omits browser controls.
+
+`makim docs.site` compares rendered Python blocks with generated notebook cells
+in order. To check the runtime, serve `docs/_site` over HTTP and open the first
+lesson. Run the first cell, edit it to assign a variable, and read that variable
+from the next cell. Restart Python and check that the name is gone. Try the same
+steps in the downloaded notebook with a Python 3 kernel.
 
 ## Course portfolio
 

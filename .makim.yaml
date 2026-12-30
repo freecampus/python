@@ -58,6 +58,7 @@ groups:
             DENO_DIR="$PWD/.cache/deno" \
             quarto render docs --no-execute-daemon
           python scripts/build_colab_notebooks.py
+          python scripts/verify_python_examples.py
 
       render:
         help: Alias for docs.build
